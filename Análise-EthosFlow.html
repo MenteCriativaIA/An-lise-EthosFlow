@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise Exaustiva EthosFlow 🚀</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        terracota: '#E09F7D',
+                        sage: '#8FBC8F',
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            900: '#134e4a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['Fira Code', 'ui-monospace', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Header Section -->
+    <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <div class="bg-brand-100 p-3 rounded-2xl">
+                    <i data-lucide="rocket" class="w-8 h-8 text-brand-600"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">Análise Exaustiva EthosFlow</h1>
+                    <p class="text-sm md:text-base text-slate-500 font-medium">O Raio-X do Valor Clínico e Técnico</p>
+                </div>
+            </div>
+            <a href="#cat1" class="hidden md:flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-lg transition-colors shadow-sm">
+                <i data-lucide="book-open" class="w-4 h-4"></i> Ler Análise
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col lg:flex-row gap-12">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="w-full lg:w-1/4 shrink-0">
+            <div class="sticky top-32 space-y-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Índice de Categorias</h3>
+                    <nav class="space-y-2">
+                        <a href="#cat1" class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 text-slate-700 hover:text-brand-600 transition-colors group">
+                            <span class="text-xl group-hover:scale-110 transition-transform">📅</span>
+                            <span class="text-sm font-medium leading-tight">Agendamento & Recorrências</span>
+                        </a>
+                        <a href="#cat2" class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 text-slate-700 hover:text-brand-600 transition-colors group">
+                            <span class="text-xl group-hover:scale-110 transition-transform">⏱️</span>
+                            <span class="text-sm font-medium leading-tight">Sessão e Prontuários (SOAP)</span>
+                        </a>
+                        <a href="#cat3" class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 text-slate-700 hover:text-brand-600 transition-colors group">
+                            <span class="text-xl group-hover:scale-110 transition-transform">🧠</span>
+                            <span class="text-sm font-medium leading-tight">Bem-Estar & Dados</span>
+                        </a>
+                        <a href="#cat4" class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 text-slate-700 hover:text-brand-600 transition-colors group">
+                            <span class="text-xl group-hover:scale-110 transition-transform">👤</span>
+                            <span class="text-sm font-medium leading-tight">Gestão de Pacientes</span>
+                        </a>
+                        <a href="#cat5" class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 text-slate-700 hover:text-brand-600 transition-colors group">
+                            <span class="text-xl group-hover:scale-110 transition-transform">💰</span>
+                            <span class="text-sm font-medium leading-tight">Financeiro & Analytics</span>
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="bg-slate-900 p-6 rounded-2xl shadow-lg text-white">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i data-lucide="info" class="w-5 h-5 text-brand-400"></i>
+                        <h4 class="font-semibold text-sm">Sobre este Documento</h4>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Abaixo, apresento o mapeamento completo, linha a linha, de todas as micro-funcionalidades, regras de negócio, validações e automações contidas nos arquivos fornecidos.
+                    </p>
+                    <div class="mt-4 pt-4 border-t border-slate-700">
+                        <p class="text-xs text-slate-400 italic">
+                            Como Product Manager Sênior e Engenheiro Full-Stack, escovei os bits para extrair exatamente como a tecnologia se traduz em facilidade para o dia a dia clínico.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="w-full lg:w-3/4 space-y-16 pb-24">
+
+            <!-- CATEGORIA 1 -->
+            <section id="cat1" class="scroll-mt-32">
+                <div class="mb-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold tracking-wide uppercase mb-4">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Categoria 1
+                    </div>
+                    <h2 class="text-3xl font-bold text-slate-900 flex items-center gap-3">
+                        <span>📅</span> AGENDAMENTO, CALENDÁRIO E RECORRÊNCIAS
+                    </h2>
+                    <p class="mt-3 text-sm text-slate-500 font-mono bg-slate-100 inline-block px-3 py-1.5 rounded-lg border border-slate-200">
+                        Ref: NewAppointmentDialog.tsx, useAppointments.ts
+                    </p>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- Item 1 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">1. [Detecção Inteligente de Horários Ocupados]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">O hook <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">useOccupiedSlots</code> faz um fetch assíncrono buscando agendamentos no dia selecionado e cruza com a matriz <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">timeSlots</code>. Horários conflitantes recebem a prop <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">isDisabled</code>.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Fim do temido double-booking (agendamento duplo). O profissional não precisa checar a agenda de papel ou o Google Calendar; o sistema bloqueia visualmente o que já está ocupado.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 2 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">2. [Bloqueio de Horários Passados no Dia Atual]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">A lógica avalia <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">isToday && time < currentTime</code>. Se o dia for hoje, os horários que já passaram ficam cinzas e inacessíveis (a menos que seja um agendamento retroativo).</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Evita o erro humano de agendar, por engano, uma sessão às 09:00 quando já são 14:00, reduzindo retrabalho de cancelar e reagendar.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 3 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">3. [Entrada Flexível de Horário (Digitação ou Clique)]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">O campo <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">timeInputValue</code> usa a função <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">handleTimeInput</code> com Regex <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">/^([01]\d|2[0-3]):([0-5]\d)$/</code> e formatação automática (ex: digita "0915", vira "09:15"). Simultaneamente, há um grid de botões para clique rápido.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Acomoda diferentes estilos de uso. Quem gosta de mouse, clica no grid. Quem prefere teclado (agilidade), digita os números e o sistema formata sozinho.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 4 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">4. [Sobrescrita Dinâmica de Duração da Sessão]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">O botão <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">showDuration</code> revela um input numérico que puxa o <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">default_session_duration</code> do perfil, mas permite alterar (em passos de 5 min) para aquela sessão específica, salvando no banco.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Sessões de EMDR, avaliações neuropsicológicas ou sessões de casais geralmente duram mais (ex: 90 ou 120 min). O profissional ajusta isso na hora, sem engessar a agenda.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 5 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">5. [Motor de Agendamento Semanal em Lote]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">No <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">useCreateAppointment</code>, se <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">is_recurring_weekly</code> for true, um loop <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">for</code> cria um array de instâncias usando <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">addWeeks</code>. Insere até 24 sessões futuras no Supabase via batch insert.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Com um único clique, o paciente fixo das terças às 14h está garantido na agenda pelos próximos 6 meses. Menos trabalho braçal de criar semana a semana.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 6 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">6. [Máquina do Tempo: Recorrência Retroativa (52 semanas)]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">Se a data selecionada for passada e for recorrente, o loop gira para 52 semanas. O sistema classifica as que já passaram como status: "realizada" e injeta a nota "Lançamento retroativo para fins de auditoria". As futuras ficam como agendado.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Perfeito para a transição de sistema. Se um paciente antigo começou a usar a plataforma hoje, o psicólogo pode registrar todo o histórico de sessões e faturamento do último ano em literalmente 5 segundos.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 7 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">7. [Varredura e Resolução de Conflitos em Lote]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">Antes do batch insert retroativo, a função <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">calculateRetroOccurrences</code> cruza as datas geradas com o banco. O modal <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">AlertDialog</code> exibe os conflitos (ex: feriados onde já havia remanejado outro paciente) e oferece opções: skip (pular as datas) ou overwrite (apagar o que estava lá).</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">O sistema não "quebra" nem sobrepõe sessões cegamente. Ele atua como um secretário, avisando: "Doutor, nessas 3 terças-feiras você já tinha gente agendada. Ignoro essas datas ou forço a gravação?"</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 8 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">8. [Auto-Correção de Status no Passado]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">O <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">effectiveStatus</code> garante que, se o psicólogo selecionar uma data no passado e esquecer o status como "agendado", o sistema força a gravação como "realizada".</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Mantém as métricas financeiras e de sessões impecáveis. Uma sessão no passado nunca ficará "pendente", evitando que o dashboard de faturamento mostre dados irreais.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 9 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">9. [Herança de Paciente para Agendamento]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">Um <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">useEffect</code> observa a mudança do <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">selectedPatientId</code>. Ao mudar, injeta automaticamente o <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">default_location_id</code>, <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">default_session_value</code> e <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">billing_category</code> cadastrados naquele paciente.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Zero digitação repetitiva. Selecionou o "João", o sistema já sabe que o João paga R$ 200, é da clínica do Centro e é paciente particular.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 10 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">10. [Exclusão em Cascata Silenciosa (Série e Transações)]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">As funções <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">useDeleteAppointment</code> e <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">useDeleteRecurrenceSeries</code> primeiro fazem um delete na tabela de <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">transactions</code> vinculadas aos IDs, e só depois apagam as sessões.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Mantém o financeiro limpo. Ao cancelar um contrato de um paciente, excluir a série da agenda limpa automaticamente as cobranças futuras que haviam sido geradas, evitando cobrar alguém indevidamente.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- CATEGORIA 2 -->
+            <section id="cat2" class="scroll-mt-32">
+                <div class="mb-8 pt-8 border-t border-slate-200">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold tracking-wide uppercase mb-4">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Categoria 2
+                    </div>
+                    <h2 class="text-3xl font-bold text-slate-900 flex items-center gap-3">
+                        <span>⏱️</span> EXECUÇÃO DA SESSÃO E PRONTUÁRIOS (SOAP)
+                    </h2>
+                    <p class="mt-3 text-sm text-slate-500 font-mono bg-slate-100 inline-block px-3 py-1.5 rounded-lg border border-slate-200">
+                        Ref: SessionRunner.tsx, SOAPForm.tsx
+                    </p>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- Item 11 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">11. [Cronômetro de Sessão com Alerta de Hora Extra]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">O componente calcula o progresso. Quando <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">elapsedTime > durationSeconds</code>, a Progress bar ganha a classe <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">animate-pulse</code> e a cor terracota (<span class="inline-block w-3 h-3 rounded-full bg-[#E09F7D] ml-1"></span> #E09F7D). O texto muda para mostrar o tempo excedido +MM:SS além do tempo.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Auxilia no rigor do setting terapêutico. O terapeuta sabe de relance (pelo piscar vermelho da barra) que passou do tempo, sem precisar olhar o relógio do pulso ou desviar o olhar do paciente.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 12 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">12. [Gestão de Energia da Tela (Wake Lock API)]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">O botão "Tela Sempre Ativa" chama <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">requestWakeLock()</code>. Um popover explica os riscos do SO suspender o navegador (perdendo alertas sonoros).</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Evita que a tela do celular ou tablet apague no meio do choro de um paciente porque o psicólogo ficou 10 minutos sem tocar na tela.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 13 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">13. [Testador de Volume Integrado]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">Um botão no popover de configurações chama <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">playTestSound()</code>.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Permite checar o volume antes da sessão começar. Evita o susto de um alarme estourando no consultório ou, pior, um alarme mudo que faz a sessão passar 20 minutos do horário.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 14 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">14. [Auto-Salvamento Cautelar (Draft no Unload)]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">O evento <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">beforeunload</code> captura via <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">useRef</code> o estado exato do cronômetro, aba ativa, humor e textos (SOAP e Livre), persistindo tudo no <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">localStorage</code> sincronamente caso a aba seja fechada.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Proteção absoluta contra abas fechadas sem querer, queda de energia no PC ou atualização forçada do Windows no meio de uma anotação longa de avaliação de risco. O trabalho não é perdido.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 15 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">15. [Arquitetura de Alta Performance para Prontuários (CSS Grid Mirror)]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">O componente <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">AutoResizeTextarea</code> abandona bibliotecas pesadas. Ele usa uma div invisível (<code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">aria-hidden</code>) com <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">whitespace-pre-wrap</code> sobreposta via CSS Grid à textarea. A digitação é throttled via <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">requestAnimationFrame</code>.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">O psicólogo pode colar laudos médicos gigantes de 5 páginas dentro da anotação, e a tela não vai travar ou apresentar lag de digitação (problema comum em sistemas engessados). A caixa expande suavemente.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 16 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">16. [Contador de Caracteres com Tripla Zona de Atenção]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">Função <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">fieldStatus</code> avalia o tamanho. safe (cinza), warning (laranja aos 4800) e error (vermelho bloqueante aos 5000). Alertas dinâmicos do shadcn/ui renderizam condicionalmente.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Ajuda na capacidade de síntese e previne a perda de dados no banco de dados. O sistema avisa com antecedência ("resuma os pontos principais") antes de bloquear o salvamento.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 17 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">17. [Alerta de Sincronia de Prontuário (Structured vs Free)]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">Se o usuário editar a aba de "Texto Livre" quebrando o formato SOAP, a flag <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">manualEditWarning</code> exibe um banner de AlertTriangle avisando sobre o risco de sobrescrita.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Segurança e flexibilidade. O profissional não fica travado na tela SOAP, pode escrever livremente, mas o sistema avisa caso ele corra o risco de desorganizar a estrutura clínica já documentada.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 18 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">18. [Exportação Rápida de Relatório (Copiar SOAP)]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">O botão converte os dados estruturados do SOAP via <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">generateStructuredNote()</code> e invoca a <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">navigator.clipboard.writeText</code>, mudando o ícone para um Check verde por 2 segundos.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Agilidade extrema para gerar laudos, encaminhamentos psiquiátricos ou responder ofícios. Um clique e o prontuário está formatado, pronto para ir pro Word ou PDF da clínica médica.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 19 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">19. [Finalização e Integração Financeira Simultânea]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">O botão "Finalizar e lançar no financeiro" atualiza o status para <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">realizada</code>, salva o humor, salva o prontuário e exibe um <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">toast.success</code> que contém uma action secundária para navegar até <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">?kit=appointmentId</code>.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Mata 3 tarefas administrativas de uma vez. Encerra a clínica, cobra no financeiro e o botão do brinde ("Gerar Recibo") já permite emitir o documento fiscal na hora que o paciente está saindo pela porta.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 20 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">20. [Workflow Especializado para "No-Show" (Faltas)]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">Botão "Paciente não compareceu" exibe modal específico alertando que o valor (R$ X) será cobrado no financeiro, atualizando status para <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">falta</code>.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Faltas não justificadas fazem parte da rotina clínica e devem ser cobradas segundo o contrato. O botão agiliza essa burocracia sem parecer punitivo na interface.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- CATEGORIA 3 -->
+            <section id="cat3" class="scroll-mt-32">
+                <div class="mb-8 pt-8 border-t border-slate-200">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold tracking-wide uppercase mb-4">
+                        <i data-lucide="activity" class="w-3.5 h-3.5"></i> Categoria 3
+                    </div>
+                    <h2 class="text-3xl font-bold text-slate-900 flex items-center gap-3">
+                        <span>🧠</span> BEM-ESTAR DO PACIENTE E VISUALIZAÇÃO DE DADOS
+                    </h2>
+                    <p class="mt-3 text-sm text-slate-500 font-mono bg-slate-100 inline-block px-3 py-1.5 rounded-lg border border-slate-200">
+                        Ref: MoodHeatmap.tsx, useDashboardAnalytics.ts
+                    </p>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- Item 21 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-purple-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">21. [Rastreio Crítico de Quedas de Humor (Mood Drop Alert)]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">A lógica <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">hasDropAlert = apt.mood < previousMood - 1</code> calcula deltas negativos. No MoodHeatmap, isso aplica a classe <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">ring-2 ring-red-400</code> contornando a célula do dia.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">É um sentinela visual. Mesmo com 50 pacientes, ao abrir o perfil, o psicólogo vê imediatamente um "alerta vermelho" marcando o dia exato em que o paciente teve uma piora abrupta, vital para prevenção de crises e manejo de risco.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 22 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-purple-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">22. [Relatório de Foco ("Pacientes Precisando de Atenção")]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">O hook <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">usePatientsNeedingAttention</code> pega os 2 últimos registros de humor de até 200 sessões. Se o último for < 3 ou menor que o penúltimo, ele joga o paciente num array categorizando o reason (<code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">low_mood</code> ou <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">mood_drop</code>).</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Supervisão baseada em dados. Ao invés de confiar na memória, o painel do sistema entrega uma lista prioritária: "Estes 5 pacientes pioraram nesta semana, revise os casos ou faça contato".</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 23 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-purple-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">23. [Heatmap Terapêutico Estilo GitHub]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">Matriz de 7 linhas x 26 colunas gerada via data. Células futuras recebem <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">bg-transparent</code>. Células passadas variam do verde sage (5) ao terracota sólido (1), e vazias têm contorno. Utiliza HoverCard com delay para exibir anotações rápidas (<code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">moodNote</code>).</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Entrega uma percepção visual imediata da flutuação de humor do semestre. Permite identificar ciclos (ex: "todo fim de mês o humor cai", ou transtorno bipolar ciclando).</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 24 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-purple-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">24. [Modo Apresentação Psicoeducativa]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">Botão Maximize2 abre um Dialog que renderiza o mesmo grid com <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">scale-125</code> (Framer motion/CSS transform), em tela limpa sem scrolls verticais.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Funcionalidade maravilhosa para o setting. O psicólogo vira a tela do tablet/notebook para o paciente e usa o gráfico como ferramenta psicoeducativa para demonstrar a eficácia do tratamento ao longo dos meses.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 25 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-purple-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">25. [Métricas Clínicas Semanais]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">O <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">useWeeklyClinicalSummary</code> calcula a média de humor (dividindo o sumatório de <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">mood</code> pelas sessões ativas).</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Visão "macro" do consultório. Permite ao terapeuta saber se, no geral, a semana de atendimentos foi pesada (média de humor baixa) ou de manutenção/alta, ajudando no próprio autocuidado do profissional.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- CATEGORIA 4 -->
+            <section id="cat4" class="scroll-mt-32">
+                <div class="mb-8 pt-8 border-t border-slate-200">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold tracking-wide uppercase mb-4">
+                        <i data-lucide="users" class="w-3.5 h-3.5"></i> Categoria 4
+                    </div>
+                    <h2 class="text-3xl font-bold text-slate-900 flex items-center gap-3">
+                        <span>👤</span> GESTÃO DO CADASTRO DE PACIENTES
+                    </h2>
+                    <p class="mt-3 text-sm text-slate-500 font-mono bg-slate-100 inline-block px-3 py-1.5 rounded-lg border border-slate-200">
+                        Ref: PatientFormDialog.tsx
+                    </p>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- Item 26 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-orange-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">26. [Sanitização Avançada de Nomenclatura]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">O Zod <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">patientSchema</code> possui um <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">.refine</code> que faz <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">name.split(" ").length >= 2</code>.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Impede o psicólogo (ou a secretária) de cadastrar só "Maria". Nome completo é obrigatório por lei para recibos, notas fiscais e prontuários exigidos pelo CRP/CFP.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 27 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-orange-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">27. [Debounce para Detecção de Pacientes Duplicados]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">O <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">checkPhoneDuplicate</code> guarda a referência de um <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">setTimeout</code> de 500ms. Se o usuário digitar um telefone completo (limpo por <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">.replace(/\D/g, "")</code>), bate no banco em background e exibe um alerta ⚠️ Já existe... mostrando o nome.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Evita ter duas "Maria da Silva" no sistema, unificando o histórico clínico e evitando faturamentos duplicados ou informações de contato pulverizadas.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 28 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-orange-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">28. [Configurações Terapêuticas Herdadas e Sobrescritas]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">Selects de Preferências de Sessão (<code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">session_progress_bar</code>, <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">session_sound_enabled</code>, etc) podem receber valor <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">null</code> (herda o padrão do Perfil) ou forçar um booleano <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">true</code>/<code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">false</code>.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Terapia personalizada na veia. Para pacientes com ansiedade severa, o cronômetro piscando e o barulho de alarme podem ser gatilhos. O terapeuta desativa essas funções somente para o perfil deste paciente específico, sem mexer no padrão da sua clínica.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 29 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-orange-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">29. [Forçamento Lógico de Categoria Financeira]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">Se <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">default_session_value</code> for 0, aciona o BillingCategoryAlert. O usuário é forçado a classificar (Cortesia, Social, Retorno). Se depois ele mudar o valor pra R$100, um <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">useEffect</code> volta a categoria silenciosamente para 'particular'.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Contabilidade perfeita e prestação de contas. Permite diferenciar no balanço anual o que foi "trabalho pro bono (social)" do que foi apenas uma falta de cobrança, mantendo relatórios financeiros impecáveis.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 30 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-orange-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">30. [Sincronização Ativa do Seletor de Localização]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">Se um local for deletado em outra tela, um <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">useEffect</code> varre o array de locations. Se não achar o ID do paciente, limpa o campo (<code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">default_location_id: ""</code>). A criação via LocationsDialog também força invalidação imediata do React Query.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Para profissionais que sublocam várias salas por hora/dia, garante que um paciente não fique atrelado a um consultório "fantasma" que não faz mais parte da rotina, prevenindo confusão logística.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- CATEGORIA 5 -->
+            <section id="cat5" class="scroll-mt-32">
+                <div class="mb-8 pt-8 border-t border-slate-200">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-100 text-yellow-800 text-xs font-bold tracking-wide uppercase mb-4">
+                        <i data-lucide="pie-chart" class="w-3.5 h-3.5"></i> Categoria 5
+                    </div>
+                    <h2 class="text-3xl font-bold text-slate-900 flex items-center gap-3">
+                        <span>💰</span> FINANCEIRO, TRANSAÇÕES E ANALYTICS
+                    </h2>
+                    <p class="mt-3 text-sm text-slate-500 font-mono bg-slate-100 inline-block px-3 py-1.5 rounded-lg border border-slate-200">
+                        Ref: TransactionDialog.tsx, useDashboardAnalytics.ts
+                    </p>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- Item 31 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-yellow-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">31. [Motor de Busca para Vinculação Retroativa]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">Ao criar transação avulsa, o hook puxa sessões dos últimos 60 dias via Supabase (<code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">gte("date", since)</code>), cruza com IDs na tabela de <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">transactions</code>, e só lista via filtro do CommandInput as sessões "órfãs" (sem pagamento).</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Salvamento de receita atrasada. Se na correria da semana passada uma sessão foi finalizada sem registrar pagamento, a tela financeira entrega os "esquecidos" numa lista clicável para atrelar a nota fiscal rapidamente.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 32 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-yellow-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">32. [Sistema de Proteção contra "Miss-click" de Transações Zeradas]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">Se o valor for 0, exibe o alerta: "Você está salvando uma transação com valor R$ 0,00". O estado <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">zeroConfirmed</code> via checkbox bloqueia o botão de Salvar.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Impede o cadastramento de lixo no sistema (ex: apertou Enter antes de digitar o valor do pix recebido), mantendo o fluxo de caixa íntegro.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 33 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-yellow-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">33. [Distinção Contábil entre Faturado e Recebido]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">O hook <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">useMonthlyRevenue</code> soma montantes agrupando por yyyy-MM e condicional de <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">t.status === "pago"</code> (received) ou "pendente" (pending), resultando em objetos separados para o gráfico.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">O gráfico reflete a realidade da saúde suplementar e atrasos de PIX. Ele sabe o que "trabalhou" (faturou) vs o que efetivamente "entrou" (dinheiro no bolso), fundamental para lidar com reembolsos de convênios.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 34 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-yellow-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">34. [Destaque de Cor Cognitiva para Despesas]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">O hook <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">useExpenseDistribution</code> agrupa despesas negativas. No mapeamento de cores pro gráfico, injeta condicional <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">i === 0 ? "#E09F7D" : grayPalette...</code>.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">O olhar humano vai direto no problema financeiro. O maior ralo de dinheiro (geralmente aluguel ou supervisão) fica gritante na cor Terracota da plataforma, ajudando na revisão de custos do negócio.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 35 -->
+                    <article class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-yellow-500"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">35. [Gestão Financeira Independente do Prontuário]</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-slate-400"></i> Como funciona no código:
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed">Deletar uma transação avulsa vinculada a um agendamento apaga a linha no DB <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">transactions</code>, mas não interfere na linha de <code class="code-font text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">appointments</code>.</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 border border-amber-200/50">
+                                <h4 class="flex items-center gap-2 text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Ouro para o Psicólogo:
+                                </h4>
+                                <p class="text-amber-900 leading-relaxed">Flexibilidade de conciliação bancária. Se ele lançou a cobrança de uma sessão duplicada ou errada, ele pode apagar o "boleto/pix" do sistema sem nenhum medo de estar alterando ou apagando a evolução clínica (prontuário) de uma sessão que realmente ocorreu.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 text-center space-y-4">
+            <div class="flex justify-center items-center gap-2 mb-6">
+                <i data-lucide="rocket" class="w-6 h-6 text-brand-500"></i>
+                <span class="text-lg font-bold text-white tracking-widest">ETHOSFLOW</span>
+            </div>
+            <p>Gerado a partir da documentação clínica e técnica oficial.</p>
+            <div class="pt-4 flex justify-center gap-6 text-sm">
+                <!-- Links fictícios adicionados conforme diretriz -->
+                <a href="https://react.dev" target="_blank" class="hover:text-brand-400 transition-colors flex items-center gap-1"><i data-lucide="code" class="w-4 h-4"></i> Referência React</a>
+                <a href="https://supabase.com" target="_blank" class="hover:text-brand-400 transition-colors flex items-center gap-1"><i data-lucide="database" class="w-4 h-4"></i> Referência Supabase</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializa os ícones do Lucide
+        lucide.createIcons();
+    </script>
+</body>
+</html>
